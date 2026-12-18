@@ -48,7 +48,7 @@ If you would like to generate your requirement data as an AsciiDoc report file:
 
 [source,bash]
 ----
-reqstool report-asciidoc local -p {root_of_project}/docs/reqstool -o {path-to-file}filename.adoc
+reqstool report --format asciidoc local -p {root_of_project}/docs/reqstool -o {path-to-file}filename.adoc
 ----
 
 If you would like to generate your requirement data as a JSON file:
