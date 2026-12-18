@@ -8,8 +8,8 @@ In this demo, we are showcasing how we define requirements and tests for a micro
 
 * Java 21
 * Maven or Gradle
-* Python 3.10
-* reqstool >= 0.5.7 (`pipx install reqstool`)
+* Python 3.13+
+* reqstool >= 0.7.0 (`pipx install reqstool`)
 
 == Usage
 
