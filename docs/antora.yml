@@ -2,6 +2,6 @@
 
 name: reqstool-demo
 title: Reqstool Demo Application
-version: 0.0.1
+version: ~
 nav:
   - modules/ROOT/nav.adoc
