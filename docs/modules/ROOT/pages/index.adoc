@@ -21,7 +21,7 @@ From the root of your project, run:
 
 [source,bash]
 ----
-mvn clean install
+./mvnw clean verify
 ----
 
 === Gradle
@@ -30,7 +30,7 @@ From the root of your project, run:
 
 [source,bash]
 ----
-gradle build
+./gradlew build
 ----
 
 === Check Status
