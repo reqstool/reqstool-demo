@@ -1,4 +1,5 @@
 = reqstool Demo
+:page-aliases: 0.0.1@ROOT:index.adoc
 
 This project acts as a demo on how to integrate reqstool into your project. In this simple project, you are able to see how reqstool can be used and how the different files relate to each other.
 
