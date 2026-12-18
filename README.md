@@ -33,16 +33,16 @@ Each requirement ID is named to reflect the scenario it demonstrates:
 
 ## Prerequisites
 
-- Java 21+
+- Java 25+
 - Maven 3.9+ or Gradle 9.3+
-- Python 3.8+ (for reqstool client)
+- Python 3.13+ (for reqstool client)
 
 ## Quick Start
 
 ### Build with Maven
 
 ```bash
-mvn clean verify
+./mvnw clean verify
 ```
 
 ### Build with Gradle

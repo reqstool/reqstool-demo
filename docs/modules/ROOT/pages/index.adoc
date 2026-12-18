@@ -6,10 +6,10 @@ In this demo, we are showcasing how we define requirements and tests for a micro
 
 == Prerequisites
 
-* Java 21
+* Java 25
 * Maven or Gradle
-* Python 3.10
-* reqstool >= 0.5.7 (`pipx install reqstool`)
+* Python 3.13+
+* reqstool >= 0.7.0 (`pipx install reqstool`)
 
 == Usage
 
@@ -21,7 +21,7 @@ From the root of your project, run:
 
 [source,bash]
 ----
-mvn clean install
+./mvnw clean verify
 ----
 
 === Gradle
@@ -30,7 +30,7 @@ From the root of your project, run:
 
 [source,bash]
 ----
-gradle build
+./gradlew build
 ----
 
 === Check Status
@@ -48,7 +48,7 @@ If you would like to generate your requirement data as an AsciiDoc report file:
 
 [source,bash]
 ----
-reqstool report-asciidoc local -p {root_of_project}/docs/reqstool -o {path-to-file}filename.adoc
+reqstool report --format asciidoc local -p {root_of_project}/docs/reqstool -o {path-to-file}filename.adoc
 ----
 
 If you would like to generate your requirement data as a JSON file:

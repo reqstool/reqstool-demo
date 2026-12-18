@@ -6,7 +6,7 @@ For DCO sign-off, commit conventions, and code review process, see the organizat
 
 ## Prerequisites
 
-- Java 21+
+- Java 25+
 - Maven 3.9+ or Gradle 9.3+
 - Python 3.8+ (for reqstool client)
 
