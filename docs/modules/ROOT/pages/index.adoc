@@ -6,7 +6,7 @@ In this demo, we are showcasing how we define requirements and tests for a micro
 
 == Prerequisites
 
-* Java 21
+* Java 25
 * Maven or Gradle
 * Python 3.13+
 * reqstool >= 0.7.0 (`pipx install reqstool`)

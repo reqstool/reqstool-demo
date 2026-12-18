@@ -33,7 +33,7 @@ Each requirement ID is named to reflect the scenario it demonstrates:
 
 ## Prerequisites
 
-- Java 21+
+- Java 25+
 - Maven 3.9+ or Gradle 9.3+
 - Python 3.13+ (for reqstool client)
 
