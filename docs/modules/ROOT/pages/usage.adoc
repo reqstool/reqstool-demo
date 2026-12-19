@@ -1,0 +1,75 @@
+= Usage
+:description: Build the demo with Maven or Gradle, read the reqstool status and generate reports.
+
+Run these commands from the repository root.
+
+== Build
+
+The build compiles the code, runs the tests and assembles the reqstool zip. One test fails and one is skipped on purpose, and the build still succeeds because the tests are set to ignore failures.
+
+=== Maven
+
+[source,bash]
+----
+./mvnw clean verify
+----
+
+The annotations are written under `target/`, and the zip is in `target/reqstool/`.
+
+=== Gradle
+
+[source,bash]
+----
+gradle build
+----
+
+The annotations are written under `build/`, and the zip is in `build/reqstool/`.
+
+NOTE: `./gradlew` does not work in this repository yet. The wrapper JAR is not committed, so use an installed Gradle 9 or later.
+
+== Check the status
+
+After a Maven build, read the dataset in `docs/reqstool`:
+
+[source,bash]
+----
+reqstool status local -p docs/reqstool
+----
+
+The output matches the scenarios:
+
+[source,text]
+----
+Requirements status · reqstool-demo
+
+COMPLETE (1)
+  REQ_PASS            reqstool-demo
+
+INCOMPLETE (5)
+  REQ_MANUAL_FAIL     reqstool-demo  manual verification failed
+  REQ_NOT_IMPLEMENTED  reqstool-demo  not implemented
+  REQ_FAILING_TEST    reqstool-demo  automated test failed (0/1 passed)
+  REQ_SKIPPED_TEST    reqstool-demo  incomplete
+  REQ_MISSING_TEST    reqstool-demo  automated test missing
+1/6 complete · 5 incomplete · FAIL
+----
+
+The dataset in `docs/reqstool` points at the `target/` directory that Maven writes. After a Gradle build, `-p docs/reqstool` finds no annotations and test results, and reports all six requirements as not implemented. Read the assembled zip instead:
+
+[source,bash]
+----
+reqstool status local --maven build/reqstool/*.zip
+----
+
+It prints the same result as the Maven build.
+
+== Generate reports
+
+[source,bash]
+----
+reqstool report --format asciidoc local -p docs/reqstool -o report.adoc
+reqstool report --format markdown local -p docs/reqstool -o report.md
+reqstool export local -p docs/reqstool -o export.json
+----
+
+The `report` command writes AsciiDoc or Markdown, and `export` writes JSON. See xref:reqstool-client::usage.adoc[Usage] in the client docs for all commands and options.

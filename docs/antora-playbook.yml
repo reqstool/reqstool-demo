@@ -2,7 +2,7 @@
 # For local development only. Published site: https://reqstool.github.io
 
 site:
-  title: Reqstool Demo
+  title: reqstool demo
   url: https://github.com/reqstool/reqstool-demo
   start_page: reqstool-demo::index.adoc
 
