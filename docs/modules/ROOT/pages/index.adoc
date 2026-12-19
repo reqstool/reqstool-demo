@@ -1,64 +1,51 @@
-= reqstool Demo
-:page-aliases: 0.0.1@ROOT:index.adoc
+= Demo
+:description: A small Java service with six requirements, each showing one reqstool verification outcome.
 
-This project acts as a demo on how to integrate reqstool into your project. In this simple project, you are able to see how reqstool can be used and how the different files relate to each other.
+The demo is a small Java service that shows how reqstool traces requirements to code and to passing tests. It has six requirements, and each one ends in a different verification outcome. It builds with Maven or Gradle.
 
-In this demo, we are showcasing how we define requirements and tests for a microservice, and also imports and implements requirements from an external system (ext-001).
+The demo uses the xref:reqstool-java-annotations::index.adoc[annotations], the xref:reqstool-java-maven-plugin::index.adoc[Maven plugin] or the xref:reqstool-java-gradle-plugin::index.adoc[Gradle plugin] to produce a dataset, and the xref:reqstool-client::index.adoc[reqstool client] to report on it. For the concepts, see xref:reqstool::getting-started.adoc[Getting started].
+
+== Scenarios
+
+Each requirement ID names the scenario it shows:
+
+[cols="2,2,4"]
+|===
+| Requirement ID | Scenario | What it shows
+
+| `REQ_PASS`
+| Implemented and verified
+| Code is annotated, the automated tests pass and the manual verification passes.
+
+| `REQ_MANUAL_FAIL`
+| Manual verification failed
+| Code is annotated and the automated tests pass, but the manual verification reports a failure.
+
+| `REQ_NOT_IMPLEMENTED`
+| Not implemented
+| The requirement is defined, but no code carries a `@Requirements` annotation for it.
+
+| `REQ_FAILING_TEST`
+| Automated test fails
+| Code is annotated, but a bug makes the test fail.
+
+| `REQ_SKIPPED_TEST`
+| Test is skipped
+| Code is annotated, but the test is `@Disabled`.
+
+| `REQ_MISSING_TEST`
+| Test not written
+| Code is annotated and the SVC is defined, but no `@SVCs` test exists for it.
+|===
 
 == Prerequisites
 
-* Java 25
-* Maven or Gradle
-* Python 3.13+
-* reqstool >= 0.7.0 (`pipx install reqstool`)
+* JDK 25.
+* Maven 3.9 or later, or Gradle 9 or later.
+* Python 3.13 or later, for the reqstool client.
 
-== Usage
+== Next steps
 
-Before you can analyze the codebase with reqstool, the project has to be built in order to generate the required annotation classes which will reside under the target folder of this project.
-
-=== Maven
-
-From the root of your project, run:
-
-[source,bash]
-----
-./mvnw clean verify
-----
-
-=== Gradle
-
-From the root of your project, run:
-
-[source,bash]
-----
-./gradlew build
-----
-
-=== Check Status
-
-When the project is built and the tests are run (one of them is expected to fail), you can check the status of the project by running:
-
-[source,bash]
-----
-reqstool status local -p {root_of_project}/docs/reqstool
-----
-
-=== Generate Reports
-
-If you would like to generate your requirement data as an AsciiDoc report file:
-
-[source,bash]
-----
-reqstool report --format asciidoc local -p {root_of_project}/docs/reqstool -o {path-to-file}filename.adoc
-----
-
-If you would like to generate your requirement data as a JSON file:
-
-[source,bash]
-----
-reqstool export local -p {root_of_project}/docs/reqstool -o {path-to-file}filename.json
-----
-
-== License
-
-MIT License.
+* xref:installation.adoc[Get the demo and the client].
+* xref:usage.adoc[Build it and read the status].
+* xref:configuration.adoc[See how the build is wired].

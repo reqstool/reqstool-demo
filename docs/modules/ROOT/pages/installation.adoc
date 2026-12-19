@@ -1,0 +1,24 @@
+= Installation
+:description: Get the demo project and install the reqstool client.
+
+== Get the demo
+
+[source,bash]
+----
+git clone https://github.com/reqstool/reqstool-demo.git
+cd reqstool-demo
+----
+
+== Install the tools
+
+The demo needs JDK 25 and one of Maven 3.9 or later or Gradle 9 or later. The repository includes a Maven wrapper, so `./mvnw` needs no Maven install. Gradle 8 cannot run on JDK 25, so use Gradle 9 or later.
+
+Install the reqstool client:
+
+[source,bash]
+----
+pipx install reqstool
+reqstool --version
+----
+
+The client needs Python 3.13 or later. See xref:reqstool-client::installation.adoc[Installation] in the client docs for other ways to install it.

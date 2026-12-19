@@ -1,0 +1,112 @@
+= Configuration
+:description: How the demo wires reqstool into its Maven and Gradle builds, and which dataset files it uses.
+
+== Dataset
+
+The dataset lives in `docs/reqstool`:
+
+[cols="2,3"]
+|===
+| File | Content
+
+| `requirements.yml`
+| The six requirements.
+
+| `software_verification_cases.yml`
+| The verification cases (SVCs) that verify them.
+
+| `manual_verification_results.yml`
+| Two manual verification results: `MVR_201` passes and `MVR_202` fails.
+
+| `reqstool_config.yml`
+| Paths to the annotations and test results for the Maven layout.
+
+| `ext-001/requirements.yml`
+| Requirements of an external system. The import in `requirements.yml` is commented out, so the demo does not use them.
+|===
+
+== Maven
+
+Add the annotations as a dependency and as an annotation processor, so the compiler writes `annotations.yml`, then add the plugin:
+
+[source,xml]
+----
+<dependencies>
+  <dependency>
+    <groupId>io.github.reqstool</groupId>
+    <artifactId>reqstool-java-annotations</artifactId>
+    <version>VERSION</version>
+  </dependency>
+</dependencies>
+
+<build>
+  <plugins>
+    <plugin>
+      <artifactId>maven-compiler-plugin</artifactId>
+      <configuration>
+        <annotationProcessorPaths>
+          <path>
+            <groupId>io.github.reqstool</groupId>
+            <artifactId>reqstool-java-annotations</artifactId>
+            <version>VERSION</version>
+          </path>
+        </annotationProcessorPaths>
+      </configuration>
+    </plugin>
+    <plugin>
+      <groupId>io.github.reqstool</groupId>
+      <artifactId>reqstool-maven-plugin</artifactId>
+      <version>VERSION</version>
+      <executions>
+        <execution>
+          <goals>
+            <goal>assemble-and-attach-zip-artifact</goal>
+          </goals>
+        </execution>
+      </executions>
+      <configuration>
+        <datasetPath>${project.basedir}/docs/reqstool</datasetPath>
+        <testResults>
+          <testResult>target/surefire-reports/*.xml</testResult>
+          <testResult>target/failsafe-reports/*.xml</testResult>
+        </testResults>
+      </configuration>
+    </plugin>
+  </plugins>
+</build>
+----
+
+Replace `VERSION` with the latest release:
+image:https://img.shields.io/maven-central/v/io.github.reqstool/reqstool-java-annotations?label=annotations[Maven Central,link=https://central.sonatype.com/artifact/io.github.reqstool/reqstool-java-annotations]
+image:https://img.shields.io/maven-central/v/io.github.reqstool/reqstool-maven-plugin?label=plugin[Maven Central,link=https://central.sonatype.com/artifact/io.github.reqstool/reqstool-maven-plugin]
+
+See xref:reqstool-java-maven-plugin::index.adoc[the Maven plugin] for all parameters.
+
+== Gradle
+
+Add the plugin, then the annotations as a dependency and as an annotation processor for main and test code:
+
+[source,groovy]
+----
+plugins {
+    id 'java'
+    id 'io.github.reqstool.gradle-plugin' version 'VERSION'
+}
+
+dependencies {
+    implementation 'io.github.reqstool:reqstool-java-annotations:VERSION'
+    annotationProcessor 'io.github.reqstool:reqstool-java-annotations:VERSION'
+    testAnnotationProcessor 'io.github.reqstool:reqstool-java-annotations:VERSION'
+}
+
+requirementsTool {
+    datasetPath = file('docs/reqstool')
+    testResults = ['build/test-results/**/*.xml']
+}
+----
+
+Replace `VERSION` with the latest release:
+image:https://img.shields.io/gradle-plugin-portal/v/io.github.reqstool.gradle-plugin?label=plugin[Gradle Plugin Portal,link=https://plugins.gradle.org/plugin/io.github.reqstool.gradle-plugin]
+image:https://img.shields.io/maven-central/v/io.github.reqstool/reqstool-java-annotations?label=annotations[Maven Central,link=https://central.sonatype.com/artifact/io.github.reqstool/reqstool-java-annotations]
+
+See xref:reqstool-java-gradle-plugin::index.adoc[the Gradle plugin] for all properties.

@@ -2,73 +2,46 @@
 [![GitHub Issues](https://img.shields.io/github/issues/reqstool/reqstool-demo?style=for-the-badge&logo=github)](https://github.com/reqstool/reqstool-demo/issues)
 [![License](https://img.shields.io/github/license/reqstool/reqstool-demo?style=for-the-badge&logo=opensourceinitiative)](https://opensource.org/license/mit/)
 [![Build](https://img.shields.io/github/actions/workflow/status/reqstool/reqstool-demo/build.yml?style=for-the-badge&logo=github)](https://github.com/reqstool/reqstool-demo/actions/workflows/build.yml)
-[![Documentation](https://img.shields.io/badge/Documentation-blue?style=for-the-badge&link=docs)](https://reqstool.github.io)
+[![Documentation](https://img.shields.io/badge/Documentation-blue?style=for-the-badge&link=docs)](https://reqstool.github.io/reqstool-demo/)
 
-# Reqstool Demo
+# reqstool demo
 
-Demo project showing how to use the [reqstool-maven-plugin](https://github.com/reqstool/reqstool-java-maven-plugin) or [reqstool-gradle-plugin](https://github.com/reqstool/reqstool-java-gradle-plugin) to create requirements traceability artifacts.
+Requirements traceability for developers and AI agents, from requirement to code to passing test, shown on a small Java service.
 
-## Overview
-
-This project demonstrates:
-
-- Using `@Requirements` and `@SVCs` annotations in Java code
-- Automatic generation of annotations from source code
-- Assembly of a ZIP artifact containing requirements, test results, and traceability data
-- Integration with the reqstool Python client for requirements analysis
-- Support for both Maven and Gradle build systems
-
-## Demo Scenarios
-
-Each requirement ID is named to reflect the scenario it demonstrates:
-
-| Requirement ID | Scenario | What it demonstrates |
-|---|---|---|
-| `REQ_PASS` | Fully implemented & verified | Code annotated, automated tests pass, manual verification passes |
-| `REQ_MANUAL_FAIL` | Manual verification failed | Code annotated, automated tests pass, but manual verification reports a failure |
-| `REQ_NOT_IMPLEMENTED` | Not implemented | Requirement defined but no `@Requirements` annotation in code |
-| `REQ_FAILING_TEST` | Automated test fails | Code annotated, but the implementation has a bug causing the test to fail |
-| `REQ_SKIPPED_TEST` | Test is skipped | Code annotated, but the test is `@Disabled` (e.g. pending integration) |
-| `REQ_MISSING_TEST` | Test not written | Code annotated, SVC defined, but no `@SVCs` test exists for the SVC |
+The demo has six requirements, and each one ends in a different verification outcome: verified, manual verification failed, not implemented, test failing, test skipped and test missing. It builds with Maven or Gradle and uses the [reqstool Maven plugin](https://github.com/reqstool/reqstool-java-maven-plugin) or the [reqstool Gradle plugin](https://github.com/reqstool/reqstool-java-gradle-plugin).
 
 ## Prerequisites
 
-- Java 25+
-- Maven 3.9+ or Gradle 9.3+
-- Python 3.13+ (for reqstool client)
+- JDK 25
+- Maven 3.9 or later, or Gradle 9 or later
+- Python 3.13 or later, for the reqstool client
 
-## Quick Start
-
-### Build with Maven
+## Run it
 
 ```bash
+git clone https://github.com/reqstool/reqstool-demo.git
+cd reqstool-demo
 ./mvnw clean verify
-```
-
-### Build with Gradle
-
-```bash
-gradle clean build
-```
-
-### Analyze Requirements
-
-```bash
-# Install reqstool client
 pipx install reqstool
-
-# Run status report
-reqstool status local -p ./docs/reqstool
+reqstool status local -p docs/reqstool
 ```
+
+The status shows one requirement complete and five incomplete:
+
+```text
+1/6 complete · 5 incomplete · FAIL
+```
+
+For Gradle, run `gradle build` and read the zip: `reqstool status local --maven build/reqstool/*.zip`.
 
 ## Documentation
 
-Full documentation can be found [here](https://reqstool.github.io).
+The scenarios, the full output and the build setup are on the [demo page](https://reqstool.github.io/reqstool-demo/).
 
 ## Contributing
 
-See the organization-wide [CONTRIBUTING.md](https://github.com/reqstool/.github/blob/main/CONTRIBUTING.md).
+See [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-MIT License.
+MIT. See [LICENSE](LICENSE).
